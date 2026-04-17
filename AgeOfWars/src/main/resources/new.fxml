@@ -12,7 +12,7 @@
     prefWidth="680"
     prefHeight="440"
     xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="Controllers.NewGameController"
+    fx:controller="Controllers.NewMenuControllers"
     style="-fx-background-color: #3a5c2e;
            -fx-border-color: #2c3e1a;
            -fx-border-width: 3;
@@ -69,9 +69,13 @@
                     <Button
                         fx:id="btnAtras"
                         text="← Atrás"
-                        prefWidth="100"
-                        prefHeight="32"
+                        prefWidth="120"
+                        prefHeight="38"
                         onAction="#onAtras"
+                        onMouseEntered="#onButtonEnter"
+                        onMouseExited="#onButtonExit"
+                        onMousePressed="#onButtonPress"
+                        onMouseReleased="#onButtonRelease"
                         style="-fx-font-family: 'Georgia';
                                -fx-font-size: 13px;
                                -fx-background-color: #f5f0d0;
@@ -89,6 +93,11 @@
                         text="⚔ Reino"
                         prefWidth="120"
                         prefHeight="38"
+                        onAction="#onReino"
+                        onMouseEntered="#onButtonEnter"
+                        onMouseExited="#onButtonExit"
+                        onMousePressed="#onButtonPress"
+                        onMouseReleased="#onButtonRelease"
                         style="-fx-font-family: 'Georgia';
                                -fx-font-size: 13px;
                                -fx-background-color: #f5f0d0;
@@ -104,6 +113,10 @@
                         text="🗺 Mapa"
                         prefWidth="120"
                         prefHeight="38"
+                        onMouseEntered="#onButtonEnter"
+                        onMouseExited="#onButtonExit"
+                        onMousePressed="#onButtonPress"
+                        onMouseReleased="#onButtonRelease"
                         style="-fx-font-family: 'Georgia';
                                -fx-font-size: 13px;
                                -fx-background-color: #f5f0d0;
@@ -119,6 +132,10 @@
                         text="📖 Reglas"
                         prefWidth="120"
                         prefHeight="38"
+                        onMouseEntered="#onButtonEnter"
+                        onMouseExited="#onButtonExit"
+                        onMousePressed="#onButtonPress"
+                        onMouseReleased="#onButtonRelease"
                         style="-fx-font-family: 'Georgia';
                                -fx-font-size: 13px;
                                -fx-background-color: #f5f0d0;
