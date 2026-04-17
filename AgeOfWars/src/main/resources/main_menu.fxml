@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane
+    fx:id="root"
+    prefWidth="680"
+    prefHeight="440"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Controllers.MainMenuControllers"
+    style="-fx-background-color: #3a5c2e;
+           -fx-border-color: #2c3e1a;
+           -fx-border-width: 3;
+           -fx-border-radius: 8;
+           -fx-background-radius: 8;">
+
+    <padding><Insets top="6" right="6" bottom="6" left="6"/></padding>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         INNER WRAPPER  (anillo verde medio)
+    ════════════════════════════════════════════════════════════════════════ -->
+    <center>
+        <BorderPane
+            fx:id="inner"
+            style="-fx-background-color: #4e7a40;
+                   -fx-border-color: #2c3e1a;
+                   -fx-border-width: 2;
+                   -fx-border-radius: 5;
+                   -fx-background-radius: 5;">
+
+            <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 PANEL IZQUIERDO
+            ════════════════════════════════════════════════════════════════ -->
+            <left>
+                <VBox
+                    fx:id="leftPanel"
+                    prefWidth="210"
+                    spacing="18"
+                    alignment="TOP_CENTER"
+                    style="-fx-background-color: linear-gradient(to bottom, #e8dfa8 0%, #d4c87a 100%);
+                           -fx-border-color: #2c3e1a;
+                           -fx-border-width: 0 2 0 0;
+                           -fx-border-radius: 3;">
+
+                    <padding><Insets top="20" right="20" bottom="16" left="20"/></padding>
+
+                    <!-- Título -->
+                    <Label
+                        fx:id="titleLabel"
+                        text="AGE OF WARS"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-weight: bold;
+                               -fx-font-size: 15px;
+                               -fx-text-fill: #2c3e1a;
+                               -fx-padding: 0 0 6 0;" />
+
+                    <!-- Separador decorativo -->
+                    <Line
+                        fx:id="separator"
+                        startX="0" startY="0"
+                        endX="160" endY="0"
+                        stroke="#2c3e1a"
+                        strokeWidth="1.5"
+                        opacity="0.5" />
+
+                    <!-- Botón Nueva partida -->
+                    <Button
+                        fx:id="btnNuevaPartida"
+                        text="⚔  Nueva partida"
+                        prefWidth="170"
+                        prefHeight="38"
+                        onAction="#onNuevaPartida"
+                        onMouseEntered="#onMenuBtnEnter"
+                        onMouseExited="#onMenuBtnExit"
+                        onMousePressed="#onMenuBtnPress"
+                        onMouseReleased="#onMenuBtnRelease"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 13px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.8;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #2c3e1a;
+                               -fx-cursor: hand;" />
+
+                    <!-- Botón Cargar partida -->
+                    <Button
+                        fx:id="btnCargarPartida"
+                        text="📂  Cargar partida"
+                        prefWidth="170"
+                        prefHeight="38"
+                        onAction="#onCargarPartida"
+                        onMouseEntered="#onMenuBtnEnter"
+                        onMouseExited="#onMenuBtnExit"
+                        onMousePressed="#onMenuBtnPress"
+                        onMouseReleased="#onMenuBtnRelease"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 13px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.8;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #2c3e1a;
+                               -fx-cursor: hand;" />
+
+                    <!-- Spacer elástico -->
+                    <Region VBox.vgrow="ALWAYS" />
+
+                    <!-- Fila inferior: Salir + cuadradito decorativo -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+
+                        <Button
+                            fx:id="btnSalir"
+                            text="Salir"
+                            prefWidth="90"
+                            prefHeight="28"
+                            onAction="#onSalir"
+                            onMouseEntered="#onSalirEnter"
+                            onMouseExited="#onSalirExit"
+                            style="-fx-font-family: 'Georgia';
+                                   -fx-font-size: 12px;
+                                   -fx-background-color: #f5f0d0;
+                                   -fx-border-color: #2c3e1a;
+                                   -fx-border-width: 1.5;
+                                   -fx-border-radius: 16;
+                                   -fx-background-radius: 16;
+                                   -fx-text-fill: #2c3e1a;
+                                   -fx-cursor: hand;" />
+
+                        <!-- Cuadradito decorativo (como en el mockup original) -->
+                        <Rectangle
+                            fx:id="decoRect"
+                            width="28"
+                            height="28"
+                            arcWidth="6"
+                            arcHeight="6"
+                            fill="#f5f0d0"
+                            stroke="#2c3e1a"
+                            strokeWidth="1.5" />
+
+                    </HBox>
+                </VBox>
+            </left>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 ÁREA DE IMAGEN (derecha)
+            ════════════════════════════════════════════════════════════════ -->
+            <center>
+                <StackPane
+                    fx:id="imageArea"
+                    style="-fx-background-color: #ffffff;">
+
+                    <!-- ImageView: asignar imagen desde el Controller -->
+                    <ImageView
+                        fx:id="mainImageView"
+                        preserveRatio="true"
+                        smooth="true"
+                        fitWidth="460"
+                        fitHeight="420" />
+
+                    <!-- Placeholder visible cuando no hay imagen -->
+                    <Label
+                        fx:id="imagePlaceholder"
+                        text="[ imagen ]"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 13px;
+                               -fx-text-fill: #c0bba0;" />
+
+                    <!-- Etiqueta de versión (esquina inferior derecha) -->
+                    <Label
+                        fx:id="versionLabel"
+                        text="v1.0.0"
+                        opacity="0.55"
+                        StackPane.alignment="BOTTOM_RIGHT"
+                        style="-fx-font-family: 'Courier New';
+                               -fx-font-size: 11px;
+                               -fx-text-fill: #2c3e1a;">
+                        <StackPane.margin>
+                            <Insets top="0" right="10" bottom="6" left="0"/>
+                        </StackPane.margin>
+                    </Label>
+
+                </StackPane>
+            </center>
+
+        </BorderPane>
+    </center>
+
+</BorderPane>
