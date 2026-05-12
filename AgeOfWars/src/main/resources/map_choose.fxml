@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane
+    prefWidth="680"
+    prefHeight="440"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Controllers.MapSelectionController"
+    style="-fx-background-color: #3a5c2e;
+           -fx-border-color: #2c3e1a;
+           -fx-border-width: 3;
+           -fx-border-radius: 8;
+           -fx-background-radius: 8;">
+
+    <padding><Insets top="6" right="6" bottom="6" left="6"/></padding>
+
+    <center>
+        <BorderPane
+            style="-fx-background-color: #4e7a40;
+                   -fx-border-color: #2c3e1a;
+                   -fx-border-width: 2;
+                   -fx-border-radius: 5;
+                   -fx-background-radius: 5;">
+
+            <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+
+            <center>
+                <VBox spacing="10">
+
+                    <!-- Panel principal donde se mostrara el mapa -->
+                    <StackPane
+                        prefHeight="310"
+                        style="-fx-background-color: #eee2a9;
+                               -fx-border-color: #000000;
+                               -fx-border-width: 2;">
+
+                        <!-- Vista donde se renderiza la imagen del mapa -->
+                        <ImageView
+                            fx:id="imgMapa"
+                            fitWidth="620"
+                            fitHeight="290"
+                            preserveRatio="true"
+                            smooth="true" />
+
+                        <!-- Texto visible cuando no se encuentra una imagen para el mapa -->
+                        <Label
+                            fx:id="lblPlaceholderMapa"
+                            text="[ mapa ]"
+                            style="-fx-font-family: 'Georgia';
+                                   -fx-font-size: 14px;
+                                   -fx-text-fill: #6d6446;" />
+                    </StackPane>
+
+                    <!-- Caja inferior para mostrar y seleccionar los mapas cargados -->
+                    <ComboBox
+                        fx:id="cmbMapas"
+                        prefHeight="36"
+                        maxWidth="1.7976931348623157E308"
+                        promptText="Selecciona un mapa"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 14px;
+                               -fx-font-weight: bold;
+                               -fx-background-color: #ffffff;
+                               -fx-border-color: #000000;
+                               -fx-border-width: 2;
+                               -fx-text-fill: #2c3e1a;
+                               -fx-padding: 0 14 0 14;" />
+                </VBox>
+            </center>
+
+            <bottom>
+                <HBox
+                    spacing="10"
+                    alignment="CENTER_RIGHT"
+                    style="-fx-background-color: #b7d196;">
+                    <padding><Insets top="12" right="10" bottom="10" left="10"/></padding>
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <!-- Boton para cerrar la ventana y volver -->
+                    <Button
+                        fx:id="btnBack"
+                        text="Atrás"
+                        prefWidth="95"
+                        prefHeight="38"
+                        onAction="#onBack"
+                        onMouseEntered="#onButtonEnter"
+                        onMouseExited="#onButtonExit"
+                        onMousePressed="#onButtonPress"
+                        onMouseReleased="#onButtonRelease"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 13px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.8;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #2c3e1a;
+                               -fx-cursor: hand;" />
+
+                    <!-- Boton para aceptar el mapa seleccionado -->
+                    <Button
+                        fx:id="btnAccept"
+                        text="Aceptar"
+                        prefWidth="95"
+                        prefHeight="38"
+                        onAction="#onAccept"
+                        onMouseEntered="#onButtonEnter"
+                        onMouseExited="#onButtonExit"
+                        onMousePressed="#onButtonPress"
+                        onMouseReleased="#onButtonRelease"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 13px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.8;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #2c3e1a;
+                               -fx-cursor: hand;" />
+                </HBox>
+            </bottom>
+
+        </BorderPane>
+    </center>
+
+</BorderPane>

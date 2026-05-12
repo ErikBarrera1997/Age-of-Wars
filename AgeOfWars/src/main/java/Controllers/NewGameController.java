@@ -14,4 +14,6 @@ public class NewGameController {
         Stage stage = (Stage) btnAtras.getScene().getWindow();
         stage.close();
     }
+
+
 }

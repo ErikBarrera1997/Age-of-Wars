@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane
+    prefWidth="320"
+    prefHeight="420"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Controllers.RulesController"
+    style="-fx-background-color: #3a5c2e;
+           -fx-border-color: #2c3e1a;
+           -fx-border-width: 3;
+           -fx-border-radius: 8;
+           -fx-background-radius: 8;">
+
+    <padding><Insets top="6" right="6" bottom="6" left="6"/></padding>
+
+    <center>
+        <BorderPane
+            style="-fx-background-color: #4e7a40;
+                   -fx-border-color: #2c3e1a;
+                   -fx-border-width: 2;
+                   -fx-border-radius: 5;
+                   -fx-background-radius: 5;">
+
+            <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+
+            <center>
+                <VBox
+                    spacing="14"
+                    style="-fx-background-color: #b7d196;">
+                    <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+
+                    <!-- Lista visual de reglas con checkbox, nombre y ayuda -->
+                    <VBox
+                        spacing="10"
+                        style="-fx-background-color: #eee2a9;
+                               -fx-border-color: #000000;
+                               -fx-border-width: 2;">
+                        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <!-- Check para activar o desactivar la regla Sin alianzas -->
+                            <CheckBox fx:id="chkNoAlliances" />
+
+                            <!-- Etiqueta con el nombre de la regla Sin alianzas -->
+                            <Label
+                                text="Sin alianzas"
+                                prefWidth="150"
+                                alignment="CENTER"
+                                style="-fx-font-family: 'Georgia';
+                                       -fx-font-size: 12px;
+                                       -fx-font-weight: bold;
+                                       -fx-background-color: #ffffff;
+                                       -fx-border-color: #000000;
+                                       -fx-border-width: 2;
+                                       -fx-text-fill: #2c3e1a;
+                                       -fx-padding: 4 6 4 6;" />
+
+                            <!-- Indicador visual de ayuda para la regla Sin alianzas -->
+                            <StackPane
+                                prefWidth="24"
+                                prefHeight="24"
+                                style="-fx-background-color: #f5f0d0;
+                                       -fx-border-color: #2c3e1a;
+                                       -fx-border-width: 2;
+                                       -fx-background-radius: 20;
+                                       -fx-border-radius: 20;">
+                                <Label text="?" style="-fx-font-family: 'Georgia'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2c3e1a;" />
+                            </StackPane>
+                        </HBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <!-- Check para activar o desactivar la regla Inicios escandinavos -->
+                            <CheckBox fx:id="chkNoExtraIncomes" />
+
+                            <!-- Etiqueta con el nombre de la regla Inicios escandinavos -->
+                            <Label
+                                text="Inicios escandinavos"
+                                prefWidth="150"
+                                alignment="CENTER"
+                                style="-fx-font-family: 'Georgia';
+                                       -fx-font-size: 12px;
+                                       -fx-font-weight: bold;
+                                       -fx-background-color: #ffffff;
+                                       -fx-border-color: #000000;
+                                       -fx-border-width: 2;
+                                       -fx-text-fill: #2c3e1a;
+                                       -fx-padding: 4 6 4 6;" />
+
+                            <!-- Indicador visual de ayuda para la regla Inicios escandinavos -->
+                            <StackPane
+                                prefWidth="24"
+                                prefHeight="24"
+                                style="-fx-background-color: #f5f0d0;
+                                       -fx-border-color: #2c3e1a;
+                                       -fx-border-width: 2;
+                                       -fx-background-radius: 20;
+                                       -fx-border-radius: 20;">
+                                <Label text="?" style="-fx-font-family: 'Georgia'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2c3e1a;" />
+                            </StackPane>
+                        </HBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <!-- Check para activar o desactivar la regla Irregularidad -->
+                            <CheckBox fx:id="chkIrregularity" />
+
+                            <!-- Etiqueta con el nombre de la regla Irregularidad -->
+                            <Label
+                                text="Irregularidad"
+                                prefWidth="150"
+                                alignment="CENTER"
+                                style="-fx-font-family: 'Georgia';
+                                       -fx-font-size: 12px;
+                                       -fx-font-weight: bold;
+                                       -fx-background-color: #ffffff;
+                                       -fx-border-color: #000000;
+                                       -fx-border-width: 2;
+                                       -fx-text-fill: #2c3e1a;
+                                       -fx-padding: 4 6 4 6;" />
+
+                            <!-- Indicador visual de ayuda para la regla Irregularidad -->
+                            <StackPane
+                                prefWidth="24"
+                                prefHeight="24"
+                                style="-fx-background-color: #f5f0d0;
+                                       -fx-border-color: #2c3e1a;
+                                       -fx-border-width: 2;
+                                       -fx-background-radius: 20;
+                                       -fx-border-radius: 20;">
+                                <Label text="?" style="-fx-font-family: 'Georgia'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2c3e1a;" />
+                            </StackPane>
+                        </HBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <!-- Check para activar o desactivar la regla Treguas -->
+                            <CheckBox fx:id="chkTruces" />
+
+                            <!-- Etiqueta con el nombre de la regla Treguas -->
+                            <Label
+                                text="Treguas"
+                                prefWidth="150"
+                                alignment="CENTER"
+                                style="-fx-font-family: 'Georgia';
+                                       -fx-font-size: 12px;
+                                       -fx-font-weight: bold;
+                                       -fx-background-color: #ffffff;
+                                       -fx-border-color: #000000;
+                                       -fx-border-width: 2;
+                                       -fx-text-fill: #2c3e1a;
+                                       -fx-padding: 4 6 4 6;" />
+
+                            <!-- Indicador visual de ayuda para la regla Treguas -->
+                            <StackPane
+                                prefWidth="24"
+                                prefHeight="24"
+                                style="-fx-background-color: #f5f0d0;
+                                       -fx-border-color: #2c3e1a;
+                                       -fx-border-width: 2;
+                                       -fx-background-radius: 20;
+                                       -fx-border-radius: 20;">
+                                <Label text="?" style="-fx-font-family: 'Georgia'; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2c3e1a;" />
+                            </StackPane>
+                        </HBox>
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS" />
+                </VBox>
+            </center>
+
+            <bottom>
+                <HBox
+                    spacing="10"
+                    alignment="CENTER_RIGHT"
+                    style="-fx-background-color: #b7d196;">
+                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <!-- Boton para cerrar la ventana sin confirmar -->
+                    <Button
+                        fx:id="btnBack"
+                        text="Atrás"
+                        prefWidth="88"
+                        prefHeight="34"
+                        onAction="#onBack"
+                        onMouseEntered="#onButtonEnter"
+                        onMouseExited="#onButtonExit"
+                        onMousePressed="#onButtonPress"
+                        onMouseReleased="#onButtonRelease"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 12px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.8;
+                               -fx-border-radius: 16;
+                               -fx-background-radius: 16;
+                               -fx-text-fill: #2c3e1a;
+                               -fx-cursor: hand;" />
+
+                    <!-- Boton para aceptar la seleccion de reglas -->
+                    <Button
+                        fx:id="btnAccept"
+                        text="Aceptar"
+                        prefWidth="88"
+                        prefHeight="34"
+                        onAction="#onAccept"
+                        onMouseEntered="#onButtonEnter"
+                        onMouseExited="#onButtonExit"
+                        onMousePressed="#onButtonPress"
+                        onMouseReleased="#onButtonRelease"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 12px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.8;
+                               -fx-border-radius: 16;
+                               -fx-background-radius: 16;
+                               -fx-text-fill: #2c3e1a;
+                               -fx-cursor: hand;" />
+                </HBox>
+            </bottom>
+
+        </BorderPane>
+    </center>
+
+</BorderPane>

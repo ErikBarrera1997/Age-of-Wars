@@ -1,5 +1,7 @@
 package Controllers;
 
+import Repository.KingdomsRepository;
+import Repository.MatchData;
 import javafx.animation.ScaleTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -10,6 +12,8 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class SelectionController {
+
+    private final KingdomsRepository kingdomsRepository = new KingdomsRepository();
 
     private static final String BTN_HOVER = "-fx-font-family: 'Georgia';" +
             "-fx-font-size: 13px;" +
@@ -40,9 +44,12 @@ public class SelectionController {
     @FXML
     private Button btnAccept;
 
+    /**
+     * Initializes all kingdoms to list
+     */
     @FXML
     private void initialize() {
-        kingdomList.getItems().addAll("Castilla", "Aragón", "Francia", "Inglaterra");
+        kingdomList.getItems().setAll(kingdomsRepository.getKingdomNames());
 
         kingdomList.setCellFactory(listView -> new ListCell<>() {
             @Override
@@ -65,11 +72,22 @@ public class SelectionController {
         stage.close();
     }
 
+    /**
+     * Saves the match data with all elements choice
+     * Creates a json match data
+     */
     @FXML
     private void onAccept() {
-        String selected = kingdomList.getSelectionModel().getSelectedItem();
-        System.out.println("[SelectionController] Reino seleccionado: " + selected);
+
+        //System.out.println("[SelectionController] Reino seleccionado: " + selected);
     }
+
+
+    private void saveNameKingdom(){
+        MatchData md = new MatchData();
+        String selected = kingdomList.getSelectionModel().getSelectedItem();
+        md.setKingdomName(selected);
+    };
 
     @FXML
     private void onButtonEnter(MouseEvent e) {

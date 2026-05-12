@@ -42,26 +42,21 @@ public class NewMenuControllers {
     private Button btnMapa;
 
     @FXML
-    private Button btnReglas;
+    private Button btnRules;
 
     @FXML
     private void onReino() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/kingdoms_choose.fxml"));
-            Scene scene = new Scene(loader.load());
+        openModal("/kingdoms_choose.fxml", btnReino, "Elige tu Reino - Age of Wars");
+    }
 
-            Stage ownerStage = (Stage) btnReino.getScene().getWindow();
-            Stage newStage = new Stage();
-            newStage.setTitle("Elige tu Reino - Age of Wars");
-            newStage.setScene(scene);
-            newStage.setResizable(false);
-            newStage.initOwner(ownerStage);
-            newStage.initModality(Modality.APPLICATION_MODAL);
-            newStage.centerOnScreen();
-            newStage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    @FXML
+    private void onMapa() {
+        openModal("/map_choose.fxml", btnMapa, "Selecciona un Mapa - Age of Wars");
+    }
+
+    @FXML
+    private void onRules() {
+        openModal("/rules_choose.fxml", btnRules, "Reglas de Partida - Age of Wars");
     }
 
     @FXML
@@ -92,6 +87,25 @@ public class NewMenuControllers {
     @FXML
     private void onButtonRelease(MouseEvent e) {
         scale((Button) e.getSource(), 1.0, 80);
+    }
+
+    private void openModal(String fxmlPath, Button sourceButton, String title) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Scene scene = new Scene(loader.load());
+
+            Stage ownerStage = (Stage) sourceButton.getScene().getWindow();
+            Stage newStage = new Stage();
+            newStage.setTitle(title);
+            newStage.setScene(scene);
+            newStage.setResizable(false);
+            newStage.initOwner(ownerStage);
+            newStage.initModality(Modality.APPLICATION_MODAL);
+            newStage.centerOnScreen();
+            newStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private void scale(Button btn, double toScale, int millis) {

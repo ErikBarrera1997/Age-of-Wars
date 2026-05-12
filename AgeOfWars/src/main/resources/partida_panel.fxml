@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane
+    prefWidth="860"
+    prefHeight="470"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Controllers.PartidaPanelController"
+    style="-fx-background-color: #3a5c2e;
+           -fx-border-color: #2c3e1a;
+           -fx-border-width: 3;
+           -fx-border-radius: 8;
+           -fx-background-radius: 8;">
+
+    <padding><Insets top="6" right="6" bottom="6" left="6"/></padding>
+
+    <top>
+        <HBox
+            spacing="6"
+            alignment="CENTER_LEFT"
+            style="-fx-background-color: #d7e4c0;
+                   -fx-border-color: #2c3e1a;
+                   -fx-border-width: 2;
+                   -fx-padding: 4 8 4 8;">
+
+            <Button
+                fx:id="tabPartida"
+                text="Partida"
+                mnemonicParsing="false"
+                style="-fx-font-family: 'Georgia';
+                       -fx-font-size: 12px;
+                       -fx-font-weight: bold;
+                       -fx-background-color: #f5f0d0;
+                       -fx-border-color: #2c3e1a;
+                       -fx-border-width: 1.4;
+                       -fx-text-fill: #2c3e1a;
+                       -fx-padding: 2 10 2 10;" />
+
+            <Button
+                fx:id="tabEstadisticas"
+                text="Estadisticas"
+                mnemonicParsing="false"
+                style="-fx-font-family: 'Georgia';
+                       -fx-font-size: 12px;
+                       -fx-font-weight: bold;
+                       -fx-background-color: #f5f0d0;
+                       -fx-border-color: #2c3e1a;
+                       -fx-border-width: 1.4;
+                       -fx-text-fill: #2c3e1a;
+                       -fx-padding: 2 10 2 10;" />
+
+            <Button
+                fx:id="tabReino"
+                text="Reino"
+                mnemonicParsing="false"
+                style="-fx-font-family: 'Georgia';
+                       -fx-font-size: 12px;
+                       -fx-font-weight: bold;
+                       -fx-background-color: #f5f0d0;
+                       -fx-border-color: #2c3e1a;
+                       -fx-border-width: 1.4;
+                       -fx-text-fill: #2c3e1a;
+                       -fx-padding: 2 10 2 10;" />
+
+            <Button
+                fx:id="tabTrucos"
+                text="Trucos"
+                mnemonicParsing="false"
+                style="-fx-font-family: 'Georgia';
+                       -fx-font-size: 12px;
+                       -fx-font-weight: bold;
+                       -fx-background-color: #f5f0d0;
+                       -fx-border-color: #2c3e1a;
+                       -fx-border-width: 1.4;
+                       -fx-text-fill: #2c3e1a;
+                       -fx-padding: 2 10 2 10;" />
+        </HBox>
+    </top>
+
+    <center>
+        <BorderPane
+            style="-fx-background-color: #4e7a40;
+                   -fx-border-color: #2c3e1a;
+                   -fx-border-width: 2;
+                   -fx-border-radius: 5;
+                   -fx-background-radius: 5;">
+
+            <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
+
+            <left>
+                <VBox
+                    prefWidth="235"
+                    spacing="18"
+                    style="-fx-background-color: linear-gradient(to bottom, #eee2a9 0%, #e1d28c 100%);
+                           -fx-border-color: #2c3e1a;
+                           -fx-border-width: 0 2 0 0;">
+
+                    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+                    <VBox spacing="10" alignment="TOP_CENTER">
+
+                        <!-- Label: nombre principal o titulo corto del panel lateral -->
+                        <Label
+                            fx:id="lblTituloLateral"
+                            prefWidth="90"
+                            prefHeight="38"
+                            alignment="CENTER"
+                            text="Titulo"
+                            style="-fx-font-family: 'Georgia';
+                                   -fx-font-size: 12px;
+                                   -fx-background-color: #ffffff;
+                                   -fx-border-color: #2c3e1a;
+                                   -fx-border-width: 2;
+                                   -fx-text-fill: #2c3e1a;" />
+
+                        <!-- Label: descripcion secundaria o subtitulo -->
+                        <Label
+                            fx:id="lblSubtituloLateral"
+                            prefWidth="165"
+                            prefHeight="22"
+                            alignment="CENTER_LEFT"
+                            text="Descripcion"
+                            style="-fx-font-family: 'Georgia';
+                                   -fx-font-size: 12px;
+                                   -fx-background-color: #ffffff;
+                                   -fx-border-color: #2c3e1a;
+                                   -fx-border-width: 2;
+                                   -fx-text-fill: #2c3e1a;
+                                   -fx-padding: 0 8 0 8;" />
+                    </VBox>
+
+                    <VBox spacing="8">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <CheckBox fx:id="chkOpcionUno" />
+                            <!-- Label: texto descriptivo de la opcion 1 -->
+                            <Label
+                                fx:id="lblOpcionUno"
+                                prefWidth="150"
+                                prefHeight="24"
+                                alignment="CENTER_LEFT"
+                                text="Opcion 1"
+                                style="-fx-font-family: 'Georgia';
+                                       -fx-font-size: 12px;
+                                       -fx-background-color: #ffffff;
+                                       -fx-border-color: #000000;
+                                       -fx-border-width: 2;
+                                       -fx-text-fill: #2c3e1a;
+                                       -fx-padding: 0 8 0 8;" />
+                        </HBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <CheckBox fx:id="chkOpcionDos" />
+                            <!-- Label: texto descriptivo de la opcion 2 -->
+                            <Label
+                                fx:id="lblOpcionDos"
+                                prefWidth="150"
+                                prefHeight="24"
+                                alignment="CENTER_LEFT"
+                                text="Opcion 2"
+                                style="-fx-font-family: 'Georgia';
+                                       -fx-font-size: 12px;
+                                       -fx-background-color: #ffffff;
+                                       -fx-border-color: #000000;
+                                       -fx-border-width: 2;
+                                       -fx-text-fill: #2c3e1a;
+                                       -fx-padding: 0 8 0 8;" />
+                        </HBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <CheckBox fx:id="chkOpcionTres" />
+                            <!-- Label: texto descriptivo de la opcion 3 -->
+                            <Label
+                                fx:id="lblOpcionTres"
+                                prefWidth="150"
+                                prefHeight="24"
+                                alignment="CENTER_LEFT"
+                                text="Opcion 3"
+                                style="-fx-font-family: 'Georgia';
+                                       -fx-font-size: 12px;
+                                       -fx-background-color: #ffffff;
+                                       -fx-border-color: #000000;
+                                       -fx-border-width: 2;
+                                       -fx-text-fill: #2c3e1a;
+                                       -fx-padding: 0 8 0 8;" />
+                        </HBox>
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS" />
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button
+                            fx:id="btnAccionLateral"
+                            text="Accion"
+                            mnemonicParsing="false"
+                            prefWidth="78"
+                            prefHeight="34"
+                            style="-fx-font-family: 'Georgia';
+                                   -fx-font-size: 12px;
+                                   -fx-background-color: #f5f0d0;
+                                   -fx-border-color: #2c3e1a;
+                                   -fx-border-width: 1.8;
+                                   -fx-border-radius: 12;
+                                   -fx-background-radius: 12;
+                                   -fx-text-fill: #2c3e1a;
+                                   -fx-cursor: hand;" />
+                    </HBox>
+                </VBox>
+            </left>
+
+            <center>
+                <VBox
+                    spacing="0"
+                    style="-fx-background-color: #b9cf96;">
+                    <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+
+                    <StackPane
+                        fx:id="visorImagenContainer"
+                        VBox.vgrow="ALWAYS"
+                        style="-fx-background-color: #ffffff;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 2;">
+
+                        <ImageView
+                            fx:id="visorImagen"
+                            fitWidth="560"
+                            fitHeight="370"
+                            preserveRatio="true"
+                            smooth="true" />
+
+                        <Label
+                            fx:id="lblPlaceholderImagen"
+                            text="[ imagen ]"
+                            style="-fx-font-family: 'Georgia';
+                                   -fx-font-size: 14px;
+                                   -fx-text-fill: #b5af96;" />
+                    </StackPane>
+                </VBox>
+            </center>
+
+        </BorderPane>
+    </center>
+
+</BorderPane>

@@ -6,7 +6,6 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
 
 <BorderPane
     prefWidth="680"
@@ -37,12 +36,7 @@
                     style="-fx-background-color: #f5f0d0;
                            -fx-border-color: #2c3e1a;
                            -fx-border-width: 0 0 2 0;">
-                    <Label
-                        text="NUEVA PARTIDA"
-                        style="-fx-font-family: 'Georgia';
-                               -fx-font-size: 24px;
-                               -fx-font-weight: bold;
-                               -fx-text-fill: #2c3e1a;" />
+
                 </StackPane>
             </top>
 
@@ -68,7 +62,7 @@
 
                     <Button
                         fx:id="btnAtras"
-                        text="← Atrás"
+                        text="Atrás"
                         prefWidth="120"
                         prefHeight="38"
                         onAction="#onAtras"
@@ -90,7 +84,7 @@
 
                     <Button
                         fx:id="btnReino"
-                        text="⚔ Reino"
+                        text="Reino"
                         prefWidth="120"
                         prefHeight="38"
                         onAction="#onReino"
@@ -110,9 +104,10 @@
 
                     <Button
                         fx:id="btnMapa"
-                        text="🗺 Mapa"
+                        text="Mapa"
                         prefWidth="120"
                         prefHeight="38"
+                        onAction="#onMapa"
                         onMouseEntered="#onButtonEnter"
                         onMouseExited="#onButtonExit"
                         onMousePressed="#onButtonPress"
@@ -128,10 +123,11 @@
                                -fx-cursor: hand;" />
 
                     <Button
-                        fx:id="btnReglas"
-                        text="📖 Reglas"
+                        fx:id="btnRules"
+                        text="Reglas"
                         prefWidth="120"
                         prefHeight="38"
+                        onAction="#onRules"
                         onMouseEntered="#onButtonEnter"
                         onMouseExited="#onButtonExit"
                         onMousePressed="#onButtonPress"
