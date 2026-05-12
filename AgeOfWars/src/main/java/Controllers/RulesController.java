@@ -1,5 +1,6 @@
 package Controllers;
 
+import Repository.MatchSelectionState;
 import javafx.animation.ScaleTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -11,7 +12,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class RulesController {
-
     private static final String BTN_HOVER = "-fx-font-family: 'Georgia';" +
             "-fx-font-size: 13px;" +
             "-fx-background-color: #c8b84a;" +
@@ -42,13 +42,21 @@ public class RulesController {
     private CheckBox chkNoAlliances;
 
     @FXML
-    private CheckBox chkExtraIncomes;
+    private CheckBox chkNoExtraIncomes;
 
     @FXML
-    private CheckBox chkRegicide;
+    private CheckBox chkIrregularity;
 
     @FXML
-    private CheckBox chkCheats;
+    private CheckBox chkTruces;
+
+    @FXML
+    private void initialize() {
+        chkNoAlliances.setSelected(MatchSelectionState.isNoAlliances());
+        chkNoExtraIncomes.setSelected(MatchSelectionState.isNoExtraIncomes());
+        chkIrregularity.setSelected(MatchSelectionState.isIrregularity());
+        chkTruces.setSelected(MatchSelectionState.isTruces());
+    }
 
     @FXML
     private void onBack() {
@@ -58,19 +66,27 @@ public class RulesController {
 
     @FXML
     private void onAccept() {
+        saveRulesSelection();
         Map<String, Boolean> selectedRules = getRulesSelectionMap();
         System.out.println("[RulesController] Reglas seleccionadas: " + selectedRules);
         Stage stage = (Stage) btnAccept.getScene().getWindow();
         stage.close();
     }
 
+    private void saveRulesSelection() {
+        MatchSelectionState.setNoAlliances(chkNoAlliances.isSelected());
+        MatchSelectionState.setNoExtraIncomes(chkNoExtraIncomes.isSelected());
+        MatchSelectionState.setIrregularity(chkIrregularity.isSelected());
+        MatchSelectionState.setTruces(chkTruces.isSelected());
+    }
+
     //We must to move and perform this function
     public Map<String, Boolean> getRulesSelectionMap() {
         Map<String, Boolean> rulesMap = new LinkedHashMap<>();
-        rulesMap.put("Sin alianzas", chkNoAlliances.isSelected());
-        rulesMap.put("Inicio acelerado", chkExtraIncomes.isSelected());
-        rulesMap.put("Regicidio", chkRegicide.isSelected());
-        rulesMap.put("Trucos", chkCheats.isSelected());
+        rulesMap.put("Sin alianzas", MatchSelectionState.isNoAlliances());
+        rulesMap.put("Inicios escandinavos", MatchSelectionState.isNoExtraIncomes());
+        rulesMap.put("Irregularidad", MatchSelectionState.isIrregularity());
+        rulesMap.put("Treguas", MatchSelectionState.isTruces());
         return rulesMap;
     }
 

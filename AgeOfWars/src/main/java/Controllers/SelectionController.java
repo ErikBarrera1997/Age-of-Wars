@@ -1,7 +1,7 @@
 package Controllers;
 
 import Repository.KingdomsRepository;
-import Repository.MatchData;
+import Repository.MatchSelectionState;
 import javafx.animation.ScaleTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -50,6 +50,7 @@ public class SelectionController {
     @FXML
     private void initialize() {
         kingdomList.getItems().setAll(kingdomsRepository.getKingdomNames());
+        restoreSavedSelection();
 
         kingdomList.setCellFactory(listView -> new ListCell<>() {
             @Override
@@ -78,16 +79,23 @@ public class SelectionController {
      */
     @FXML
     private void onAccept() {
-
-        //System.out.println("[SelectionController] Reino seleccionado: " + selected);
+        saveSelectedKingdom();
+        Stage stage = (Stage) btnAccept.getScene().getWindow();
+        stage.close();
     }
 
 
-    private void saveNameKingdom(){
-        MatchData md = new MatchData();
+    private void saveSelectedKingdom() {
         String selected = kingdomList.getSelectionModel().getSelectedItem();
-        md.setKingdomName(selected);
-    };
+        MatchSelectionState.setSelectedKingdom(selected);
+    }
+
+    private void restoreSavedSelection() {
+        String selectedKingdom = MatchSelectionState.getSelectedKingdom();
+        if (selectedKingdom != null && !selectedKingdom.isBlank()) {
+            kingdomList.getSelectionModel().select(selectedKingdom);
+        }
+    }
 
     @FXML
     private void onButtonEnter(MouseEvent e) {

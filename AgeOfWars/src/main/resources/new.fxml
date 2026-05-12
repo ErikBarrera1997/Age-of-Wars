@@ -2,9 +2,9 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 
 <BorderPane
@@ -43,11 +43,69 @@
             <center>
                 <StackPane
                     style="-fx-background-color: #e8dfa8;">
-                    <Label
-                        text="[ Opciones de partida ]"
-                        style="-fx-font-family: 'Georgia';
-                               -fx-font-size: 14px;
-                               -fx-text-fill: #2c3e1a;" />
+                    <HBox
+                        spacing="20"
+                        alignment="CENTER">
+                        <Button
+                            fx:id="btnReino"
+                            text="Reino"
+                            prefWidth="120"
+                            prefHeight="38"
+                            onAction="#onReino"
+                            onMouseEntered="#onButtonEnter"
+                            onMouseExited="#onButtonExit"
+                            onMousePressed="#onButtonPress"
+                            onMouseReleased="#onButtonRelease"
+                            style="-fx-font-family: 'Georgia';
+                                   -fx-font-size: 13px;
+                                   -fx-background-color: #f5f0d0;
+                                   -fx-border-color: #2c3e1a;
+                                   -fx-border-width: 1.8;
+                                   -fx-border-radius: 20;
+                                   -fx-background-radius: 20;
+                                   -fx-text-fill: #2c3e1a;
+                                   -fx-cursor: hand;" />
+
+                        <Button
+                            fx:id="btnMapa"
+                            text="Mapa"
+                            prefWidth="120"
+                            prefHeight="38"
+                            onAction="#onMapa"
+                            onMouseEntered="#onButtonEnter"
+                            onMouseExited="#onButtonExit"
+                            onMousePressed="#onButtonPress"
+                            onMouseReleased="#onButtonRelease"
+                            style="-fx-font-family: 'Georgia';
+                                   -fx-font-size: 13px;
+                                   -fx-background-color: #f5f0d0;
+                                   -fx-border-color: #2c3e1a;
+                                   -fx-border-width: 1.8;
+                                   -fx-border-radius: 20;
+                                   -fx-background-radius: 20;
+                                   -fx-text-fill: #2c3e1a;
+                                   -fx-cursor: hand;" />
+
+                        <Button
+                            fx:id="btnRules"
+                            text="Reglas"
+                            prefWidth="120"
+                            prefHeight="38"
+                            onAction="#onRules"
+                            onMouseEntered="#onButtonEnter"
+                            onMouseExited="#onButtonExit"
+                            onMousePressed="#onButtonPress"
+                            onMouseReleased="#onButtonRelease"
+                            style="-fx-font-family: 'Georgia';
+                                   -fx-font-size: 13px;
+                                   -fx-background-color: #f5f0d0;
+                                   -fx-border-color: #2c3e1a;
+                                   -fx-border-width: 1.8;
+                                   -fx-border-radius: 20;
+                                   -fx-background-radius: 20;
+                                   -fx-text-fill: #2c3e1a;
+                                   -fx-cursor: hand;" />
+                    </HBox>
                 </StackPane>
             </center>
 
@@ -80,54 +138,14 @@
                                -fx-text-fill: #2c3e1a;
                                -fx-cursor: hand;" />
 
-                    <HBox HBox.hgrow="ALWAYS" />
+                    <Region HBox.hgrow="ALWAYS" />
 
                     <Button
-                        fx:id="btnReino"
-                        text="Reino"
-                        prefWidth="120"
+                        fx:id="btnCreateMatch"
+                        text="Crear partida"
+                        prefWidth="140"
                         prefHeight="38"
-                        onAction="#onReino"
-                        onMouseEntered="#onButtonEnter"
-                        onMouseExited="#onButtonExit"
-                        onMousePressed="#onButtonPress"
-                        onMouseReleased="#onButtonRelease"
-                        style="-fx-font-family: 'Georgia';
-                               -fx-font-size: 13px;
-                               -fx-background-color: #f5f0d0;
-                               -fx-border-color: #2c3e1a;
-                               -fx-border-width: 1.8;
-                               -fx-border-radius: 20;
-                               -fx-background-radius: 20;
-                               -fx-text-fill: #2c3e1a;
-                               -fx-cursor: hand;" />
-
-                    <Button
-                        fx:id="btnMapa"
-                        text="Mapa"
-                        prefWidth="120"
-                        prefHeight="38"
-                        onAction="#onMapa"
-                        onMouseEntered="#onButtonEnter"
-                        onMouseExited="#onButtonExit"
-                        onMousePressed="#onButtonPress"
-                        onMouseReleased="#onButtonRelease"
-                        style="-fx-font-family: 'Georgia';
-                               -fx-font-size: 13px;
-                               -fx-background-color: #f5f0d0;
-                               -fx-border-color: #2c3e1a;
-                               -fx-border-width: 1.8;
-                               -fx-border-radius: 20;
-                               -fx-background-radius: 20;
-                               -fx-text-fill: #2c3e1a;
-                               -fx-cursor: hand;" />
-
-                    <Button
-                        fx:id="btnRules"
-                        text="Reglas"
-                        prefWidth="120"
-                        prefHeight="38"
-                        onAction="#onRules"
+                        onAction="#onCreateMatch"
                         onMouseEntered="#onButtonEnter"
                         onMouseExited="#onButtonExit"
                         onMousePressed="#onButtonPress"

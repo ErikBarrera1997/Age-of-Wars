@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane
+    prefWidth="500"
+    prefHeight="340"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Controllers.NewMatchConfirmation"
+    style="-fx-background-color: #3a5c2e;
+           -fx-border-color: #2c3e1a;
+           -fx-border-width: 3;
+           -fx-border-radius: 8;
+           -fx-background-radius: 8;">
+
+    <padding><Insets top="6" right="6" bottom="6" left="6"/></padding>
+
+    <center>
+        <BorderPane
+            style="-fx-background-color: #4e7a40;
+                   -fx-border-color: #2c3e1a;
+                   -fx-border-width: 2;
+                   -fx-border-radius: 5;
+                   -fx-background-radius: 5;">
+
+            <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+
+            <top>
+                <VBox
+                    alignment="CENTER"
+                    style="-fx-background-color: #e8dfa8;
+                           -fx-border-color: #2c3e1a;
+                           -fx-border-width: 0 0 2 0;">
+                    <padding><Insets top="15" bottom="15"/></padding>
+                    <Label
+                        text="CONFIRMAR PARTIDA"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 18px;
+                               -fx-font-weight: bold;
+                               -fx-text-fill: #2c3e1a;" />
+                </VBox>
+            </top>
+
+            <center>
+                <VBox
+                    spacing="14"
+                    style="-fx-background-color: #eee2a9;
+                           -fx-border-color: #2c3e1a;
+                           -fx-border-width: 1;">
+                    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+                    <Label
+                        text="Reino"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 13px;
+                               -fx-font-weight: bold;
+                               -fx-text-fill: #2c3e1a;" />
+                    <Label
+                        fx:id="lblKingdomValue"
+                        wrapText="true"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 14px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.5;
+                               -fx-padding: 8 10 8 10;
+                               -fx-text-fill: #2c3e1a;" />
+
+                    <Label
+                        text="Mapa"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 13px;
+                               -fx-font-weight: bold;
+                               -fx-text-fill: #2c3e1a;" />
+                    <Label
+                        fx:id="lblMapValue"
+                        wrapText="true"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 14px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.5;
+                               -fx-padding: 8 10 8 10;
+                               -fx-text-fill: #2c3e1a;" />
+
+                    <Label
+                        text="Reglas"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 13px;
+                               -fx-font-weight: bold;
+                               -fx-text-fill: #2c3e1a;" />
+                    <Label
+                        fx:id="lblRulesValue"
+                        wrapText="true"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 14px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.5;
+                               -fx-padding: 8 10 8 10;
+                               -fx-text-fill: #2c3e1a;" />
+                </VBox>
+            </center>
+
+            <bottom>
+                <HBox
+                    spacing="12"
+                    alignment="CENTER_RIGHT"
+                    style="-fx-background-color: #e8dfa8;
+                           -fx-border-color: #2c3e1a;
+                           -fx-border-width: 2 0 0 0;">
+                    <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <Button
+                        fx:id="btnBack"
+                        text="Atrás"
+                        prefWidth="110"
+                        prefHeight="38"
+                        onAction="#onBack"
+                        onMouseEntered="#onButtonEnter"
+                        onMouseExited="#onButtonExit"
+                        onMousePressed="#onButtonPress"
+                        onMouseReleased="#onButtonRelease"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 13px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.8;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #2c3e1a;
+                               -fx-cursor: hand;" />
+
+                    <Button
+                        fx:id="btnConfirm"
+                        text="Sí"
+                        prefWidth="110"
+                        prefHeight="38"
+                        onAction="#onConfirm"
+                        onMouseEntered="#onButtonEnter"
+                        onMouseExited="#onButtonExit"
+                        onMousePressed="#onButtonPress"
+                        onMouseReleased="#onButtonRelease"
+                        style="-fx-font-family: 'Georgia';
+                               -fx-font-size: 13px;
+                               -fx-background-color: #f5f0d0;
+                               -fx-border-color: #2c3e1a;
+                               -fx-border-width: 1.8;
+                               -fx-border-radius: 20;
+                               -fx-background-radius: 20;
+                               -fx-text-fill: #2c3e1a;
+                               -fx-cursor: hand;" />
+                </HBox>
+            </bottom>
+        </BorderPane>
+    </center>
+
+</BorderPane>

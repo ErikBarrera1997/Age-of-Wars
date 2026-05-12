@@ -1,5 +1,7 @@
 package Controllers;
 
+import Repository.MatchData;
+import Repository.MatchSelectionState;
 import javafx.animation.ScaleTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -45,6 +47,9 @@ public class NewMenuControllers {
     private Button btnRules;
 
     @FXML
+    private Button btnCreateMatch;
+
+    @FXML
     private void onReino() {
         openModal("/kingdoms_choose.fxml", btnReino, "Elige tu Reino - Age of Wars");
     }
@@ -57,6 +62,12 @@ public class NewMenuControllers {
     @FXML
     private void onRules() {
         openModal("/rules_choose.fxml", btnRules, "Reglas de Partida - Age of Wars");
+    }
+
+    @FXML
+    private void onCreateMatch() {
+        MatchData matchData = buildMatchData();
+        openConfirmationModal(matchData);
     }
 
     @FXML
@@ -106,6 +117,39 @@ public class NewMenuControllers {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private void openConfirmationModal(MatchData matchData) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/new_match_confirmation.fxml"));
+            Scene scene = new Scene(loader.load());
+
+            NewMatchConfirmation controller = loader.getController();
+            controller.setMatchData(matchData);
+
+            Stage ownerStage = (Stage) btnCreateMatch.getScene().getWindow();
+            Stage newStage = new Stage();
+            newStage.setTitle("Confirmar Partida - Age of Wars");
+            newStage.setScene(scene);
+            newStage.setResizable(false);
+            newStage.initOwner(ownerStage);
+            newStage.initModality(Modality.APPLICATION_MODAL);
+            newStage.centerOnScreen();
+            newStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private MatchData buildMatchData() {
+        MatchData matchData = new MatchData();
+        matchData.setKingdomName(MatchSelectionState.getSelectedKingdom());
+        matchData.setMapName(MatchSelectionState.getSelectedMap());
+        matchData.setNoAlliances(MatchSelectionState.isNoAlliances());
+        matchData.setNoExtraIncomes(MatchSelectionState.isNoExtraIncomes());
+        matchData.setIrregularity(MatchSelectionState.isIrregularity());
+        matchData.setTruces(MatchSelectionState.isTruces());
+        return matchData;
     }
 
     private void scale(Button btn, double toScale, int millis) {

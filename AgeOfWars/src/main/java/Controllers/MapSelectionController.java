@@ -2,6 +2,7 @@ package Controllers;
 
 import DataPath.MapPath;
 import Repository.MapRepository;
+import Repository.MatchSelectionState;
 import javafx.animation.ScaleTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -61,7 +62,10 @@ public class MapSelectionController {
         cmbMapas.getItems().setAll(mapRepository.getMapNames());
         cmbMapas.valueProperty().addListener((observable, oldValue, newValue) -> mostrarMapaSeleccionado(newValue));
 
-        if (!cmbMapas.getItems().isEmpty()) {
+        String selectedMap = MatchSelectionState.getSelectedMap();
+        if (selectedMap != null && cmbMapas.getItems().contains(selectedMap)) {
+            cmbMapas.getSelectionModel().select(selectedMap);
+        } else if (!cmbMapas.getItems().isEmpty()) {
             cmbMapas.getSelectionModel().selectFirst();
         } else {
             actualizarPlaceholder();
@@ -76,7 +80,9 @@ public class MapSelectionController {
 
     @FXML
     private void onAccept() {
-        //System.out.println("[MapSelectionController] Mapa seleccionado: " + cmbMapas.getValue());
+        MatchSelectionState.setSelectedMap(cmbMapas.getValue());
+        Stage stage = (Stage) btnAccept.getScene().getWindow();
+        stage.close();
     }
 
     @FXML
